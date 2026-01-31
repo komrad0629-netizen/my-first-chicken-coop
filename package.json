@@ -1,0 +1,21 @@
+{
+  "name": "chicken-tycoon-online",
+  "version": "1.1.0",
+  "description": "Онлайн симулятор курника з генетикою та економікою",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "game",
+    "socket.io",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1",
+    "lowdb": "1.0.0"
+  }
+}

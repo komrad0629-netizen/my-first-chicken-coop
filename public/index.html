@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="auth-screen">
+        <div id="login-box">
+            <input id="l-u" placeholder="Логін">
+            <input id="l-p" type="password" placeholder="Пароль">
+            <button onclick="doLogin()">Увійти</button>
+            <button onclick="toggleAuth(true)">Реєстрація</button>
+        </div>
+        <div id="reg-box" style="display:none">
+            <input id="r-u" placeholder="Логін">
+            <input id="r-e" placeholder="Email">
+            <input id="r-p" type="password" placeholder="Пароль">
+            <input id="r-p2" type="password" placeholder="Повтор">
+            <button onclick="doReg()">Створити</button>
+            <button onclick="toggleAuth(false)">Назад</button>
+        </div>
+    </div>
+
+    <div id="game-screen" style="display:none">
+        <div class="header">
+            💰<span id="m"></span> | ⭐Lvl:<span id="l"></span> | 🥚Яєць:<span id="e"></span>
+        </div>
+        <div class="menu">
+            <button onclick="showTab('farm')">🐥 Ферма</button>
+            <button onclick="showTab('shop')">🛒 Магазин</button>
+            <button onclick="showTab('basket')">🧺 Кошик</button>
+            <button onclick="openAdmin()">⚙️</button>
+        </div>
+
+        <div id="farm-tab" class="tab">
+            <div id="my-chickens" class="grid"></div>
+        </div>
+
+        <div id="shop-tab" class="tab" style="display:none">
+            <div class="shop-nav">
+                <button onclick="filterShop('chickens')">Кури</button>
+                <button onclick="filterShop('roosters')">Півні</button>
+                <button onclick="filterShop('tools')">Інструменти</button>
+                <button onclick="filterShop('food')">Корм</button>
+            </div>
+            <div id="shop-items" class="grid"></div>
+        </div>
+
+        <div id="basket-tab" class="tab" style="display:none">
+            <h2>Ваш Кошик</h2>
+            <button onclick="sellEggs()" class="big-btn">ПРОДАТИ ВСІ ЯЄЦЯ (5 за шт.)</button>
+        </div>
+    </div>
+
+    <div id="admin-screen" style="display:none" class="modal">
+        <div class="modal-content">
+            <button onclick="closeAdmin()">X</button>
+            <table border="1" id="admin-list" width="100%"></table>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
